@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multi-passage-credit"
+version = "1.0.0"
+description = "Counterfactual labels for faithful source attribution: training an LLM to state which retrieved passages changed its answer"
+readme = "README.md"
+authors = [{name = "Jeff Liu"}, {name = "Evy Shen"}]
+license = "Apache-2.0"
+requires-python = ">=3.10"
+dependencies = ["pyyaml>=6.0"]
+
+[project.optional-dependencies]
+# Tested with torch 2.11.0 and transformers 5.13.1; the reported runs used torch 2.13 and transformers 5.13 (docs/CLUSTER.md).
+# engine.py replaces the attention function and the generation cache of transformers 5.13, so that release line is pinned.
+gpu = ["torch>=2.10", "transformers>=5.13,<5.14", "safetensors>=0.8", "huggingface_hub>=1.22"]
+data = ["pyarrow>=21", "huggingface_hub>=1.22"]
+figures = ["matplotlib>=3.10"]
+dev = ["pytest>=8", "ruff>=0.16,<0.17"]
+
+[project.urls]
+Repository = "https://github.com/Neopoleon/multi-passage-credit"
+CREDIT = "https://github.com/stanford-oval/CREDIT"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+multipassage_credit = ["configs/*.yaml", "resources/*.gz"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 140
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+ignore = ["E731", "E741"]  # short lambdas and one-letter names are the code's style

@@ -1,0 +1,15 @@
+# Conda / mamba environment for one or more GPUs:
+#   mamba env create -f environment.yml && mamba activate multipassage-credit      (or: conda env create ...)
+# Tested on RTX 5090 GPUs (32 GB) with Python 3.12, torch 2.11.0 (CUDA 12.8 build) and transformers 5.13.1.
+# The torch build must match the GPU driver. The build below needs NVIDIA driver 570 or later; for another CUDA version
+# change the index URL and the torch version (https://pytorch.org/get-started/locally/). The reported runs used torch 2.13.
+name: multipassage-credit
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu128
+      - torch==2.11.0+cu128
+      - -e .[gpu,data,figures,dev]

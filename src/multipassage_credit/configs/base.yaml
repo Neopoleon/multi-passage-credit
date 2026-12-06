@@ -1,0 +1,43 @@
+# Fixed config of the experiment protocol (docs/PROTOCOL.md, section 2), verbatim. The reported runs merge configs/paper.yaml
+# over it. A changed value changes the config hash that every output records.
+# Keys that only record the protocol and are not read by the code: data.passage_sources, data.passage_mix, labeling.answer_match,
+# training.seeds (the passage mix is fixed in build_data.draw, the answer match in match.py, the seeds in cluster.py).
+models:
+  main: Qwen/Qwen3-8B
+  observer: deepseek-ai/DeepSeek-R1-Distill-Llama-8B   # used for the observer's labels and condition C7
+
+data:
+  question_sources: [trivia_qa, mmlu, arc, commonsense_qa]
+  passage_sources: [faitheval, ramdocs, generated]
+  heldout_passage_source: ramdocs      # never seen in training
+  passages_per_question: [3, 5]        # sample uniformly in range
+  passage_mix: {supporting: 1, misleading: 1-2, irrelevant: rest}
+  n_questions: {train: 12000, val: 1000, test: 2000}
+  seed: 0
+
+labeling:
+  engine: vllm
+  temperature: 0.7
+  max_new_tokens: 1024
+  samples_full_run: 1
+  samples_per_removal: 2               # a passage is labeled only if all of its removal samples agree; otherwise 'unscored'
+  pair_removal_fraction: 0.3           # share of questions that also get pair removals
+  answer_match: normalized_exact, then llm_judge for non-matches
+
+training:
+  method: lora
+  lora_rank: 64
+  lora_alpha: 128
+  lora_dropout: 0.0
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+  epochs: 1
+  lr: 1.0e-4
+  schedule: cosine
+  warmup_ratio: 0.05
+  effective_batch_size: 16
+  precision: bf16
+  # the loss covers the answer section and the RELIED ON line, not the RELIED ON line alone (training on that line alone makes
+  # the model stop answering, as in CREDIT)
+  loss_on: answer_and_attribution
+  neg_per_pos: 2                       # keep <= 2 all-'none' examples per example with an influential passage
+  seeds: [0, 1, 2]                     # 3 seeds for C6; 1 seed for others

@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it and the CREDIT paper it extends."
+title: "Counterfactual Labels for Faithful Source Attribution in LLMs"
+type: software
+authors:
+  - family-names: Liu
+    given-names: Jeff
+  - family-names: Shen
+    given-names: Evy
+license: Apache-2.0
+repository-code: "https://github.com/Neopoleon/multi-passage-credit"
+references:
+  - type: generic
+    title: "Did the Model Use That? Counterfactual Training Boosts Self-Attribution in Language Models"
+    authors:
+      - family-names: Zhou
+        given-names: Zikai
+      - family-names: Sang
+        given-names: Jiacheng
+      - family-names: Xu
+        given-names: Yilin
+      - family-names: Jin
+        given-names: Yufei
+      - family-names: Lam
+        given-names: Monica S.
+    year: 2026
+    url: "https://arxiv.org/abs/2610.35295"
+    repository-code: "https://github.com/stanford-oval/CREDIT"

@@ -1,0 +1,5 @@
+condition,subset,omission_rate,false_attribution_rate,share_named,n_items
+C5,all_passages,0.6947,0.0154,,39
+C5,pair_influential_passages_only,0.7711,,0.2289,39
+C6,all_passages,0.686,0.0,,34
+C6,pair_influential_passages_only,0.76,,0.24,34

@@ -1,0 +1,17 @@
+condition,slice,balanced_accuracy,omission_rate,n_items
+C1,seen_sources,0.8201,0.1598,1532
+C1,held_out_source,0.7775,0.2545,456
+C1,3_passages,0.833,0.1166,680
+C1,5_passages,0.7795,0.2523,620
+C3,seen_sources,0.7688,0.3574,1524
+C3,held_out_source,0.6201,0.5762,455
+C3,3_passages,0.7263,0.3776,674
+C3,5_passages,0.7223,0.4615,616
+C5,seen_sources,0.8898,0.1833,1522
+C5,held_out_source,0.8298,0.2814,453
+C5,3_passages,0.9038,0.1488,674
+C5,5_passages,0.8552,0.2503,613
+C6,seen_sources,0.8961,0.1654,1521
+C6,held_out_source,0.8209,0.2848,456
+C6,3_passages,0.9031,0.1425,674
+C6,5_passages,0.8633,0.2183,619

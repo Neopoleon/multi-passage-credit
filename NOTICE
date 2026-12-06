@@ -1,0 +1,17 @@
+Multi-passage CREDIT: counterfactual labels for faithful source attribution in LLMs
+Copyright 2026 Jeff Liu and Evy Shen
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This project extends CREDIT (Zhou et al., 2026; https://github.com/stanford-oval/CREDIT; Apache License 2.0;
+Copyright 2026 Zikai Zhou, Jiacheng Sang, Yilin Xu, Yufei Jin, and Monica S. Lam). The "RELIED ON:" output line, labels
+from counterfactual removal, and fine-tuning targets that rewrite only that line follow CREDIT. No CREDIT source code is
+copied or imported.
+
+Data used and derived by this project comes from the following third-party datasets and model outputs, which remain
+under their own licenses and terms. Users must comply with them (docs/DATA.md).
+  - TriviaQA (Joshi et al.), MMLU (Hendrycks et al.), ARC (Clark et al.), CommonsenseQA (Talmor et al.)
+  - FaithEval (Ming et al.), RAMDocs (Wang et al.)
+  - Outputs of Qwen3-8B and DeepSeek-R1-Distill-Llama-8B, and answer-pair verdicts by Claude Sonnet 5.5 (Anthropic, model claude-sonnet-5-5)
+    in src/multipassage_credit/resources/judge_verdicts.jsonl.gz, released for research on model behavior; their use is subject
+    to the respective providers' terms.

@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+.env
+.DS_Store
+
+# outputs: the data root (data/ checkpoints/ preds/ results/ done/), bundles, launcher logs, rendered figures
+/runs/
+/dist/
+/logs/
+/figures/
+/build/
+
+# written into a bundle by scripts/pack_bundle.sh, never into the source tree
+/src/multipassage_credit/VERSION
+/src/multipassage_credit/resources/questions*

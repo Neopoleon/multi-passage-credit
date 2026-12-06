@@ -1,0 +1,5 @@
+model,subset,balanced_accuracy,n_items
+C6_seed0,all_items,0.8708,1959
+C6_seed0,disagreement,0.85,729
+C7,all_items,0.8807,1959
+C7,disagreement,0.8516,729
